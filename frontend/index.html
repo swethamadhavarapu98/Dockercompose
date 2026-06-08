@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Docker Compose Frontend</title>
+</head>
+<body>
+  <h1>Frontend Application</h1>
+
+  <h2>API 1 Response</h2>
+  <p id="api1">Loading...</p>
+
+  <h2>API 2 Response</h2>
+  <p id="api2">Loading...</p>
+
+  <script>
+   fetch("http://192.168.180.129:5000/api1")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("api1").innerText = data.message;
+      });
+
+   fetch("http://192.168.180.129:5001/api2")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("api2").innerText = data.message;
+      });
+  </script>
+</body>
+</html>
